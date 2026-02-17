@@ -5,7 +5,7 @@ import {
   getBooksByGenre,
   markAsRead,
   printAllBooks,
-  printSummary
+  printSummary,
 } from './readingList.js';
 
 console.log('📚 MY READING LIST 📚\n');
@@ -17,12 +17,14 @@ addBook({ title: 'The Alchemist', author: 'Paulo Coelho', genre: 'Fiction' });
 printSummary();
 
 console.log('\n🔍 Fiction Books:');
-getBooksByGenre('Fiction').forEach(b =>
+getBooksByGenre('Fiction').forEach((b) =>
   console.log(`  ${b.read ? '✓' : '⚠'} ${b.title} by ${b.author}`)
 );
 
 console.log('\n📌 Unread Books:');
-getUnreadBooks().forEach(b => console.log(`  - ${b.title} by ${b.author} (id: ${b.id})`));
+getUnreadBooks().forEach((b) =>
+  console.log(`  - ${b.title} by ${b.author} (id: ${b.id})`)
+);
 
 markAsRead(3);
 

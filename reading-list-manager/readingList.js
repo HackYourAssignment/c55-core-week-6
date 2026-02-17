@@ -5,7 +5,6 @@ import chalk from 'chalk';
 const { green, yellow, cyan, bold } = chalk;
 const filePath = path.join(process.cwd(), 'books.json');
 
-
 export function loadBooks() {
   try {
     if (!fs.existsSync(filePath)) {
@@ -18,7 +17,9 @@ export function loadBooks() {
 
     return JSON.parse(data);
   } catch (err) {
-    console.error(chalk.red('⚠ Invalid books.json. Starting with empty array.'));
+    console.error(
+      chalk.red('⚠ Invalid books.json. Starting with empty array.')
+    );
     return [];
   }
 }
@@ -31,7 +32,6 @@ export function saveBooks(books) {
   }
 }
 
-
 export function addBook(book) {
   if (!book.title || !book.author) {
     console.error(chalk.red('⚠ Book must have title and author.'));
@@ -39,13 +39,15 @@ export function addBook(book) {
   }
 
   const books = loadBooks();
-  const duplicate = books.find(b => b.title.toLowerCase() === book.title.toLowerCase());
+  const duplicate = books.find(
+    (b) => b.title.toLowerCase() === book.title.toLowerCase()
+  );
   if (duplicate) {
     console.error(chalk.red(`⚠ Book "${book.title}" already exists.`));
     return;
   }
 
-  book.id = books.length > 0 ? Math.max(...books.map(b => b.id)) + 1 : 1;
+  book.id = books.length > 0 ? Math.max(...books.map((b) => b.id)) + 1 : 1;
   book.read = book.read ?? false;
   books.push(book);
   saveBooks(books);
@@ -53,18 +55,20 @@ export function addBook(book) {
 }
 
 export function getUnreadBooks() {
-  return loadBooks().filter(b => !b.read);
+  return loadBooks().filter((b) => !b.read);
 }
 
 export function getBooksByGenre(genre) {
-  return loadBooks().filter(b => b.genre.toLowerCase() === genre.toLowerCase());
+  return loadBooks().filter(
+    (b) => b.genre.toLowerCase() === genre.toLowerCase()
+  );
 }
 
 export function markAsRead(id) {
   const books = loadBooks();
   let found = false;
 
-  const updated = books.map(b => {
+  const updated = books.map((b) => {
     if (b.id === id) {
       found = true;
       return { ...b, read: true };
@@ -86,9 +90,8 @@ export function getTotalBooks() {
 }
 
 export function hasUnreadBooks() {
-  return loadBooks().some(b => !b.read);
+  return loadBooks().some((b) => !b.read);
 }
-
 
 export function printAllBooks() {
   const books = loadBooks();
@@ -98,7 +101,7 @@ export function printAllBooks() {
   }
 
   console.log(bold('\n📚 All Books:\n'));
-  books.forEach(b => {
+  books.forEach((b) => {
     const status = b.read ? green('✓ Read') : yellow('⚠ Unread');
     console.log(`${cyan(b.title)} by ${b.author} (${b.genre}) ${status}`);
   });
@@ -107,8 +110,8 @@ export function printAllBooks() {
 export function printSummary() {
   const books = loadBooks();
   const total = books.length;
-  const readCount = books.filter(b => b.read).length;
-  const unreadCount = books.filter(b => !b.read).length;
+  const readCount = books.filter((b) => b.read).length;
+  const unreadCount = books.filter((b) => !b.read).length;
 
   console.log(bold('\n📊 SUMMARY 📊\n'));
   console.log(bold(`Total Books: ${total}`));

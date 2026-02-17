@@ -15,12 +15,10 @@
   "type": "module",
   "main": "app.js",
   "scripts": {
-     
-    "start": "node app.js"
+    "start": "node app.js",
+    "format": "prettier --write \"**/*.js\""
   },
-  "format": "prettier --write ."
-
-  ,
+  
   "dependencies": {
     "chalk": "^4.1.2"
   },
