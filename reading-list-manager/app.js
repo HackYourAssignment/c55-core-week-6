@@ -11,3 +11,24 @@
 console.log('📚 MY READING LIST 📚\n');
 
 // Your implementation here
+import {
+  printAllBooks,
+  printSummary,
+  getUnreadBooks,
+  getBooksByGenre,
+  markAsRead,
+} from './readingList.js';
+import chalk from 'chalk';
+
+console.log('All Books:');
+printAllBooks();
+printSummary();
+
+console.log(chalk.bold('\nUnread books:'));
+console.log(getUnreadBooks());
+console.log(chalk.bold('\nBooks by genre (fiction):'));
+console.log(getBooksByGenre('fiction'));
+markAsRead(1);
+console.log(chalk.bold('\nAfter marking book 4 as read:'));
+markAsRead(4);
+printAllBooks();
