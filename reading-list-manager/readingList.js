@@ -87,8 +87,8 @@ function printSummary() {
 
   console.log(chalk.bold('\n📊 SUMMARY 📊'));
   console.log(chalk.bold(`Total Books: ${total}`));
-  console.log(chalk.bold(`Read: ${readCount}`));
-  console.log(chalk.bold(`Unread: ${unreadCount}`));
+  console.log(chalk.bold.green(`Read: ${readCount}`));
+  console.log(chalk.bold.yellow(`Unread: ${unreadCount}`));
 }
 
 export {
