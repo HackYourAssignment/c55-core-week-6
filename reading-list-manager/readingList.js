@@ -95,6 +95,7 @@ export {
   loadBooks,
   saveBooks,
   addBook,
+  books,
   getUnreadBooks,
   getBooksByGenre,
   markAsRead,

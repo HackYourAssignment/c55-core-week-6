@@ -15,6 +15,8 @@ import {
   printAllBooks,
   printSummary,
   getUnreadBooks,
+  addBook,
+  books,
   getBooksByGenre,
   markAsRead,
 } from './readingList.js';
@@ -28,7 +30,14 @@ console.log(chalk.bold('\nUnread books:'));
 console.log(getUnreadBooks());
 console.log(chalk.bold('\nBooks by genre (fiction):'));
 console.log(getBooksByGenre('fiction'));
-markAsRead(1);
-console.log(chalk.bold('\nAfter marking book 4 as read:'));
-markAsRead(4);
+const newBook = addBook({
+  title: 'The Catcher in the Rye',
+  author: 'J.D. Salinger',
+  genre: 'fiction',
+  read: false,
+});
+console.log('New Book Added!)');
+console.log('Current Library:', books);
+console.log(chalk.bold('\nAfter marking new book as read:'));
+markAsRead(6);
 printAllBooks();
