@@ -47,29 +47,24 @@ function addBook(book) {
 
 function getUnreadBooks() {
   const books = loadBooks()
-  return books.filter(function(book) {
-    return book.read === false
-  })
+  return books.filter((book) => book.read === false)
 }
 
 function getBooksByGenre(genre) {
   const books = loadBooks()
-  return books.filter(function(book) {
-    return book.genre === genre
-  })
+  return books.filter((book) => book.genre === genre)
 }
 
 
 function markAsRead(id) {
   const books = loadBooks()
-  
-  const updatedBooks = books.map(function(book) {
+  const updatedBooks = books.map((book) => {
     if (book.id === id) {
-      return { ...book, read: true }  
+      return { ...book, read: true }
     }
-    return book  
+    return book
   })
-  
+
   saveBooks(updatedBooks)
 }
 
@@ -82,20 +77,18 @@ function getTotalBooks() {
 
 function hasUnreadBooks() {
   const books = loadBooks()
-  return books.some(function(book) {
-    return book.read === false
-  })
+  return books.some((book) => book.read === false)
 }
+
 
 function printAllBooks() {
   const books = loadBooks()
 
   console.log('\nAll Books:')
-
-  books.forEach(function(book) {
+  books.forEach((book) => {
     const title = chalk.cyan(book.title)
     const info = `${book.id}. ${title} by ${book.author} (${book.genre})`
-
+    
     if (book.read === true) {
       console.log(chalk.green(info + ' ✓ Read'))
     } else {
